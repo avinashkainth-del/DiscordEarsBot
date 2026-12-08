@@ -1,27 +1,20 @@
-FROM ubuntu:latest
+FROM node:18-bullseye
 
-RUN mkdir /var/www/
-RUN mkdir /var/www/DiscordEarsBot
-WORKDIR /var/www/DiscordEarsBot
+# Install system dependencies required for Discord voice (ffmpeg) and native builds
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    python3 \
+    make \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN apt-get -y update
-RUN apt-get -y upgrade
-RUN apt-get install -y git vim g++ cmake
+WORKDIR /app
 
-RUN apt-get -y install curl dirmngr apt-transport-https lsb-release ca-certificates
-RUN curl -sL https://deb.nodesource.com/setup_12.x | bash -
-RUN apt-get -y install nodejs 
-
-RUN git clone https://github.com/healzer/DiscordEarsBot.git .
+# Copy package files and install dependencies
+COPY package*.json ./
 RUN npm install
-RUN npm update
-RUN npm install pm2@latest -g
 
-# provide API credentials through the settings.json file OR the environment variables: 
+# Copy the rest of the bot's source code and Vosk models
+COPY . .
 
-# COPY settings.json /var/www/DiscordEarsBot/settings.json
-
-# ENV DISCORD_TOK=
-# ENV WITAPIKEY=
-
-CMD git pull && npm update && pm2 start ecosystem.config.js
+CMD ["node", "index.js"]
