@@ -1,4 +1,4 @@
-FROM node:16-bookworm
+FROM node:18-bookworm
 
 # Install system dependencies for Discord voice, Vosk FFI, and native builds
 RUN apt-get update && apt-get install -y \
@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 
 # Copy package files and install dependencies
-COPY package*.json ./
+COPY package.json ./
 RUN npm install --legacy-peer-deps
 
 # Copy the rest of the bot's source code and Vosk models
