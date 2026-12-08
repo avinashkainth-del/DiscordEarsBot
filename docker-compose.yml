@@ -13,7 +13,7 @@ services:
       - SPEECH_METHOD=${SPEECH_METHOD:-vosk}
       
       # Optional: Required only if SPEECH_METHOD is set to 'witai'
-      - WITAI_TOK=${WITAI_TOK:-}
+    #  - WITAI_TOK=${WITAI_TOK:-}
     # Optional: Uncomment the volumes section below if using Google Speech API
     # or if you want to mount a custom settings.json / additional Vosk models
     # volumes:
