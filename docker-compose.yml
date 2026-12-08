@@ -1,8 +1,6 @@
 services:
   discord-ears-bot:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/avinashkainth-del/discordearsbot:latest
     container_name: discord-ears-bot
     restart: unless-stopped
     environment:
