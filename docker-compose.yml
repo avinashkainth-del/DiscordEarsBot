@@ -1,0 +1,22 @@
+services:
+  discord-ears-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discord-ears-bot
+    restart: unless-stopped
+    environment:
+      # Required: Your Discord Bot API Token
+      - DISCORD_TOK=${DISCORD_TOK}
+      
+      # Speech-to-Text engine: 'vosk' (default/offline), 'witai', or 'google'
+      - SPEECH_METHOD=${SPEECH_METHOD:-vosk}
+      
+      # Optional: Required only if SPEECH_METHOD is set to 'witai'
+      - WITAI_TOK=${WITAI_TOK:-}
+    # Optional: Uncomment the volumes section below if using Google Speech API
+    # or if you want to mount a custom settings.json / additional Vosk models
+    # volumes:
+    #   - ./gspeech_key.json:/app/gspeech_key.json:ro
+    #   - ./settings.json:/app/settings.json:ro
+    #   - ./vosk_models:/app/vosk_models
