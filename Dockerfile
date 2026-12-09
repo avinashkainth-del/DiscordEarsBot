@@ -11,6 +11,9 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
+# Allow older ffi-napi C++ bindings (used by vosk) to compile on Node 18
+ENV CXXFLAGS="-fpermissive"
+
 # Copy package files and install dependencies
 COPY package.json ./
 RUN npm install --legacy-peer-deps
